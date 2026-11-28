@@ -91,3 +91,6 @@
   .hero-art[data-flavor="coquileta"] .hero-cup{left:2%;width:57%;height:90%;bottom:-1%}
   .hero-sticker{font-size:12px;padding:8px 10px}
 }
+
+/* Enlace a la página independiente de juegos. */
+.nav .arcade-link{color:#a80737;background:#ffe49c;border:1px solid #f6c74d;border-radius:999px;white-space:nowrap}.nav .arcade-link:hover{background:#ffcb40;color:#45240f}

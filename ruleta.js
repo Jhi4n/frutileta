@@ -97,7 +97,7 @@
   section.querySelector('.fr-wheel-disclaimer').textContent = config.demo ? 'Modo demostración: no hay premios canjeables. Los segmentos tienen probabilidades distintas; consulta el detalle.' : 'Promoción sujeta a las condiciones y confirmación de Frutileta. El resultado no es un cupón verificado.';
   const weightSum = options.reduce((sum, o) => sum + o.weight, 0);
   const oddsList = section.querySelector('.fr-wheel-odds ul');
-  if (oddsList) options.forEach(o => {
+  if (oddsList) [...options.reduce((map,o)=>{ const prev=map.get(o.label); map.set(o.label,{...o,weight:(prev?.weight||0)+o.weight}); return map; },new Map()).values()].forEach(o => {
     const li = document.createElement('li');
     const name = document.createElement('span');
     const chance = document.createElement('strong');

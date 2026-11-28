@@ -48,3 +48,9 @@ Mascotas detrás del disco, patas independientes sobre el aro fijo. Ajustes de e
 - Se mantiene `demo: true` y las probabilidades de V9. No aplica premios automáticamente al carrito.
 - El cartel aparece sobre la ruleta al finalizar el giro; Continuar lo cierra y habilita la entrada del siguiente código. Los códigos inválidos no consumen giros.
 - Ejecuta con Live Server (mismo origen para conservar los códigos). No se requiere instalar dependencias.
+
+## V11 — Frutileta Arcade
+- `arcade.html`, `arcade.css` y `arcade.js`: página independiente accesible desde el menú «Arcade». Sin dependencias.
+- Controles: flechas/A-D, espacio para disparar, P para pausar. En móvil arrastra la nave (disparo automático al arrastrar) o usa los botones táctiles.
+- Tres pilotos estéticos y tres niveles de dificultad; cuatro oleadas y un jefe final. Récord por dificultad guardado localmente. No hay premios canjeables ni ranking global.
+- La ruleta mantiene el código incremental local y ahora tiene 12 segmentos. Los pesos totales se conservan y el detalle de probabilidades agrupa los segmentos repetidos. El premio de peso cero no sale.

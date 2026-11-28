@@ -1,11 +1,19 @@
 'use strict';
 
+// ==========================================
+// CONFIGURACIÓN Y FUNCIONES AUXILIARES
+// ==========================================
+
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 
 const store = window.STORE;
+
 const products = store.products;
-const featured = products.filter(p => p.featured && p.available);
+
+const featured = products.filter(
+    p => p.featured && p.available
+);
 
 const fmt = c => new Intl.NumberFormat('en-US', {
     style: 'currency',
@@ -44,15 +52,21 @@ const clamp = n => Math.max(
 let cart = {};
 
 try {
+
     const saved = JSON.parse(
         localStorage.getItem('maraditos-cart-v1') || '{}'
     );
 
     for (const p of products) {
+
         if (p.available && clamp(saved?.[p.id])) {
+
             cart[p.id] = clamp(saved[p.id]);
+
         }
+
     }
+
 } catch {}
 
 let quantities = Object.fromEntries(
@@ -71,16 +85,21 @@ const dialog = $('#cart');
 // ==========================================
 
 function toast(message) {
+
     const t = $('#toast');
 
     t.textContent = message;
+
     t.classList.add('show');
 
     clearTimeout(toastTimer);
 
     toastTimer = setTimeout(() => {
+
         t.classList.remove('show');
+
     }, 2500);
+
 }
 
 // ==========================================
@@ -90,32 +109,44 @@ function toast(message) {
 function hero(i = 0) {
 
     if (!featured.length) {
+
         $('#hero-content').innerHTML = `
             <div class="hero-copy">
+
                 <h1>Un antojo con mucha personalidad.</h1>
+
                 <a class="btn primary" href="#menu">
                     Ver menú
                 </a>
+
             </div>
         `;
+
         return;
+
     }
 
     slide = (i + featured.length) % featured.length;
 
     const p = featured[slide];
+
     const h = $('#inicio');
 
     for (const [k, v] of Object.entries(p.theme)) {
+
         h.style.setProperty('--hero-' + k, v);
+
     }
 
     $('#hero-content').innerHTML = `
+
         <div class="hero-copy enter">
 
             <span class="eyebrow">
+
                 ✦ HELADOS DE FRUTA · SABOR
                 ${String(slide + 1).padStart(2, '0')}
+
             </span>
 
             <h1>
@@ -132,16 +163,21 @@ function hero(i = 0) {
             </p>
 
             <div class="ingredient-list">
+
                 ${p.ingredients.map(i => `
                     <span>✦ ${esc(i)}</span>
                 `).join('')}
+
             </div>
 
             <p class="hero-price">
+
                 ${esc(price(p))}
+
                 ${p.priceCents !== null
                     ? '<small>/ unidad</small>'
                     : ''}
+
             </p>
 
             <div class="hero-actions">
@@ -187,6 +223,7 @@ function hero(i = 0) {
             </span>
 
             <span class="spark s2">✦</span>
+
             <span class="spark s3">♥</span>
 
             <span class="hero-sticker">
@@ -194,6 +231,7 @@ function hero(i = 0) {
             </span>
 
         </div>
+
     `;
 
     $('#slide-counter').textContent =
@@ -201,14 +239,21 @@ function hero(i = 0) {
         `${String(featured.length).padStart(2, '0')}`;
 
     $('#dots').innerHTML = featured.map((p, j) => `
+
         <button
             class="${j === slide ? 'active' : ''}"
             data-slide="${j}"
             aria-label="Mostrar ${esc(p.name)}"
             aria-pressed="${j === slide}"
         ></button>
+
     `).join('');
+
 }
+
+// ==========================================
+// TRANSICIÓN ENTRE PRODUCTOS
+// ==========================================
 
 function changeSlide(n) {
 
@@ -221,10 +266,15 @@ function changeSlide(n) {
     el.classList.add('changing');
 
     setTimeout(() => {
+
         hero(n);
+
         el.classList.remove('changing');
+
         changing = false;
+
     }, 190);
+
 }
 
 // ==========================================
@@ -234,6 +284,7 @@ function changeSlide(n) {
 function quantityHtml(id, value, kind = 'menu') {
 
     return `
+
         <div class="qty">
 
             <button
@@ -262,7 +313,9 @@ function quantityHtml(id, value, kind = 'menu') {
             </button>
 
         </div>
+
     `;
+
 }
 
 // ==========================================
@@ -296,11 +349,15 @@ function renderMenu() {
                 >
 
                 <span class="card-emoji" aria-hidden="true">
+
                     ${esc(p.emoji)}
+
                 </span>
 
                 <span class="price-pill">
+
                     ${p.available ? esc(price(p)) : 'Agotado'}
+
                 </span>
 
             </div>
@@ -369,7 +426,9 @@ function renderMenu() {
                 >
 
                 <span aria-hidden="true">
+
                     ${p.mascot === 'Horus' ? '👑' : '♥'}
+
                 </span>
 
             </div>
@@ -379,7 +438,9 @@ function renderMenu() {
             <p>${esc(p.mascotBio)}</p>
 
             <button data-goto-product="${esc(p.id)}">
+
                 Conoce su sabor →
+
             </button>
 
         </article>
@@ -393,6 +454,7 @@ function renderMenu() {
     const promos = store.promotions.filter(p => p.active);
 
     $('#promociones').hidden = !promos.length;
+
     $('#promo-link').hidden = !promos.length;
 
     $('#promo-grid').innerHTML = promos.map(p => `
@@ -402,7 +464,9 @@ function renderMenu() {
             <div class="promo-copy">
 
                 <span class="kicker">
+
                     ✦ DESCUBRE MÁS
+
                 </span>
 
                 <h3>${esc(p.title)}</h3>
@@ -444,20 +508,25 @@ function renderMenu() {
         ...store.socials
             .filter(s => /^https:\/\//.test(s.url))
             .map(s => `
+
                 <a
                     href="${esc(s.url)}"
                     target="_blank"
                     rel="noopener noreferrer"
                 >
+
                     ${esc(s.label)} ↗
+
                 </a>
+
             `)
 
     ].filter(Boolean).join('');
+
 }
 
 // ==========================================
-// PRODUCTOS Y TOTALES DEL CARRITO
+// OBTENER PRODUCTOS DEL CARRITO
 // ==========================================
 
 function items() {
@@ -468,7 +537,12 @@ function items() {
             p,
             q: cart[p.id]
         }));
+
 }
+
+// ==========================================
+// CALCULAR TOTALES
+// ==========================================
 
 function totals() {
 
@@ -491,18 +565,26 @@ function totals() {
         )
 
     };
+
 }
+
+// ==========================================
+// GUARDAR CARRITO
+// ==========================================
 
 function save() {
 
     try {
+
         localStorage.setItem(
             'maraditos-cart-v1',
             JSON.stringify(cart)
         );
+
     } catch {}
 
     renderCart();
+
 }
 
 // ==========================================
@@ -520,13 +602,17 @@ function renderCart() {
     } = totals();
 
     $$('[data-cart-count]').forEach(e => {
+
         e.textContent = count;
+
     });
 
     $('#float-summary').textContent = count
+
         ? `${count} ${count === 1 ? 'producto' : 'productos'} · ${
             pending ? 'Por confirmar' : fmt(known)
         }`
+
         : 'Aún vacío';
 
     $('#cart-items').innerHTML = list.length
@@ -542,9 +628,11 @@ function renderCart() {
                     <h3>${esc(p.name)}</h3>
 
                     <p>
+
                         ${p.priceCents === null
                             ? 'Precio por confirmar'
                             : fmt(p.priceCents * q)}
+
                     </p>
 
                     ${quantityHtml(p.id, q, 'cart')}
@@ -576,7 +664,9 @@ function renderCart() {
                 </p>
 
                 <button class="btn primary" data-menu>
+
                     Ver menú
+
                 </button>
 
             </div>
@@ -584,20 +674,29 @@ function renderCart() {
         `;
 
     $('#total-label').textContent = pending
+
         ? 'Subtotal conocido'
+
         : 'Subtotal';
 
     $('#cart-total').textContent = pending && !known
+
         ? 'Por confirmar'
+
         : fmt(known);
 
     $('#cart-hint').textContent = pending
+
         ? 'Hay productos con precio pendiente. Confirmaremos el total y la entrega por WhatsApp.'
+
         : 'La entrega, si aplica, se confirma por WhatsApp.';
 
     $('#checkout').disabled = !count;
+
     $('#copy-order').disabled = !count;
+
     $('#cart-bottom').hidden = !count;
+
 }
 
 // ==========================================
@@ -617,6 +716,7 @@ function add(id, n) {
     save();
 
     toast(`${p.name} · agregado al pedido`);
+
 }
 
 // ==========================================
@@ -636,13 +736,17 @@ function openCart() {
     document.body.style.overflow = 'hidden';
 
     $('#close-cart').focus();
+
 }
 
 function closeCart() {
 
     if (dialog.open) {
+
         dialog.close();
+
     }
+
 }
 
 dialog.addEventListener('close', () => {
@@ -650,66 +754,100 @@ dialog.addEventListener('close', () => {
     document.body.style.overflow = '';
 
     lastFocus?.focus();
+
 });
 
 dialog.addEventListener('click', e => {
 
     if (e.target === dialog) {
+
         closeCart();
+
     }
+
 });
 
 // ==========================================
-// GENERAR MENSAJE DE WHATSAPP SIN EMOJIS
+// GENERAR MENSAJE DE WHATSAPP
+// SIN EMOJIS AUTOMÁTICOS NI PRECIOS FIJOS
 // ==========================================
 
 function orderText() {
 
+    const lista = items();
+
     const {
+        count,
         known,
-        pending,
-        count
+        pending
     } = totals();
 
     const lines = [
 
-        `¡Hola! Quisiera hacer un pedido de ${store.brand}:`,
+        `¡Hola! Quisiera realizar un pedido de ${store.brand}:`,
 
         '',
 
-        ...items().map(({ p, q }) => {
+        'Detalle del pedido:',
 
-            const subtotal = p.priceCents === null
-                ? 'Precio por confirmar'
-                : fmt(p.priceCents * q);
-
-            return `${q} x ${p.name} - ${subtotal}`;
-
-        }),
-
-        '',
-
-        `Cantidad total: ${count}`,
-
-        pending
-            ? `Subtotal conocido: ${known ? fmt(known) : 'Por confirmar'}`
-            : `Subtotal: ${fmt(known)}`
+        ''
 
     ];
+
+    // El precio se obtiene directamente de catalogo.js
+
+    lista.forEach(({ p, q }) => {
+
+        const subtotalProducto = p.priceCents === null
+
+            ? 'Precio por confirmar'
+
+            : fmt(p.priceCents * q);
+
+        lines.push(
+            `- ${q} x ${p.name} - ${subtotalProducto}`
+        );
+
+    });
+
+    lines.push('');
+
+    lines.push(`Cantidad total: ${count}`);
+
+    if (pending) {
+
+        lines.push(
+            `Subtotal conocido: ${known ? fmt(known) : 'Por confirmar'} (faltan precios)`
+        );
+
+    } else {
+
+        lines.push(
+            `Subtotal: ${fmt(known)}`
+        );
+
+    }
 
     const note = $('#note').value.trim();
 
     if (note) {
+
         lines.push('');
+
         lines.push(`Nota: ${note}`);
+
     }
 
     lines.push('');
+
     lines.push(
-        '¿Me confirmas la disponibilidad, el total y la entrega? ¡Gracias!'
+        '¿Me confirmas la disponibilidad y la entrega?'
     );
 
+    lines.push('¡Gracias!');
+
     return lines.join('\n');
+
 }
 
 // ==========================================
@@ -739,9 +877,13 @@ async function copyOrder() {
         try {
 
             if (document.execCommand('copy')) {
+
                 toast('¡Mensaje copiado!');
+
             } else {
+
                 toast('Selecciona y copia el mensaje.');
+
             }
 
         } catch {
@@ -751,7 +893,9 @@ async function copyOrder() {
         }
 
         field.remove();
+
     }
+
 }
 
 // ==========================================
@@ -760,9 +904,15 @@ async function copyOrder() {
 
 $('#checkout').addEventListener('click', () => {
 
+    // Evitar pedidos vacíos
+
     if (!totals().count) return;
 
+    // Obtener número desde catalogo.js
+
     const phone = store.whatsapp.replace(/\D/g, '');
+
+    // Validar número de WhatsApp
 
     if (!/^\d{8,15}$/.test(phone)) {
 
@@ -772,19 +922,31 @@ $('#checkout').addEventListener('click', () => {
             'WhatsApp aún no está configurado. Configura tu número en catalogo.js.';
 
         return;
+
     }
+
+    // Generar mensaje con precios actualizados
 
     const message = orderText();
 
+    // Construir enlace de WhatsApp
+
     const url =
         `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+
+    // Abrir conversación con mensaje precargado
 
     window.open(
         url,
         '_blank',
         'noopener,noreferrer'
     );
+
 });
+
+// ==========================================
+// EVENTOS DEL CARRITO
+// ==========================================
 
 $('#copy-order').addEventListener(
     'click',
@@ -809,6 +971,7 @@ $('#contact-order').addEventListener('click', () => {
         });
 
     }
+
 });
 
 // ==========================================
@@ -816,11 +979,15 @@ $('#contact-order').addEventListener('click', () => {
 // ==========================================
 
 $('#prev').addEventListener('click', () => {
+
     changeSlide(slide - 1);
+
 });
 
 $('#next').addEventListener('click', () => {
+
     changeSlide(slide + 1);
+
 });
 
 // ==========================================
@@ -833,6 +1000,7 @@ let startY = 0;
 $('#hero-content').addEventListener('touchstart', e => {
 
     startX = e.changedTouches[0].screenX;
+
     startY = e.changedTouches[0].screenY;
 
 }, {
@@ -842,6 +1010,7 @@ $('#hero-content').addEventListener('touchstart', e => {
 $('#hero-content').addEventListener('touchend', e => {
 
     const dx = e.changedTouches[0].screenX - startX;
+
     const dy = e.changedTouches[0].screenY - startY;
 
     if (
@@ -852,6 +1021,7 @@ $('#hero-content').addEventListener('touchend', e => {
         changeSlide(
             slide + (dx < 0 ? 1 : -1)
         );
+
     }
 
 }, {
@@ -888,7 +1058,9 @@ function resetAuto() {
             }
 
         }, 8500);
+
     }
+
 }
 
 resetAuto();
@@ -898,6 +1070,7 @@ resetAuto();
 // ==========================================
 
 const nav = $('#nav');
+
 const toggle = $('#nav-toggle');
 
 toggle.addEventListener('click', () => {
@@ -908,6 +1081,7 @@ toggle.addEventListener('click', () => {
         'aria-expanded',
         String(open)
     );
+
 });
 
 nav.addEventListener('click', e => {
@@ -920,7 +1094,9 @@ nav.addEventListener('click', e => {
             'aria-expanded',
             'false'
         );
+
     }
+
 });
 
 // ==========================================
@@ -936,13 +1112,19 @@ document.addEventListener('click', e => {
     // Abrir carrito
 
     if (b.hasAttribute('data-open-cart')) {
+
         openCart();
+
     }
 
     // Cambiar producto del carrusel
 
     if (b.dataset.slide !== undefined) {
-        changeSlide(Number(b.dataset.slide));
+
+        changeSlide(
+            Number(b.dataset.slide)
+        );
+
     }
 
     // Agregar producto
@@ -951,10 +1133,12 @@ document.addEventListener('click', e => {
 
         add(
             b.dataset.add,
+
             b.dataset.single
                 ? 1
                 : quantities[b.dataset.add]
         );
+
     }
 
     // Modificar cantidades
@@ -962,6 +1146,7 @@ document.addEventListener('click', e => {
     if (b.dataset.qty) {
 
         const id = b.dataset.qty;
+
         const delta = Number(b.dataset.delta);
 
         if (b.dataset.kind === 'cart') {
@@ -997,7 +1182,9 @@ document.addEventListener('click', e => {
 
             $(`#menu-qty-${id}`).textContent =
                 quantities[id];
+
         }
+
     }
 
     // Eliminar producto
@@ -1007,6 +1194,7 @@ document.addEventListener('click', e => {
         delete cart[b.dataset.remove];
 
         save();
+
     }
 
     // Ir a un producto específico
@@ -1021,6 +1209,7 @@ document.addEventListener('click', e => {
                 behavior: 'smooth',
                 block: 'center'
             });
+
     }
 
     // Regresar al menú
@@ -1032,7 +1221,9 @@ document.addEventListener('click', e => {
         $('#menu').scrollIntoView({
             behavior: 'smooth'
         });
+
     }
+
 });
 
 // ==========================================
@@ -1040,14 +1231,19 @@ document.addEventListener('click', e => {
 // ==========================================
 
 renderMenu();
+
 hero();
+
 renderCart();
 
-$('#year').textContent = new Date().getFullYear();
+$('#year').textContent =
+    new Date().getFullYear();
 
-$('#brand-footer').textContent = store.brand;
+$('#brand-footer').textContent =
+    store.brand;
 
-document.title = `${store.brand} — Helados de fruta`;
+document.title =
+    `${store.brand} — Helados de fruta`;
 
 // ==========================================
 // ANIMACIONES DURANTE EL SCROLL
@@ -1058,6 +1254,7 @@ if ('IntersectionObserver' in window) {
     document.documentElement.classList.add('js');
 
     const observer = new IntersectionObserver(
+
         entries => {
 
             for (const e of entries) {
@@ -1067,19 +1264,27 @@ if ('IntersectionObserver' in window) {
                     e.target.classList.add('seen');
 
                     observer.unobserve(e.target);
+
                 }
+
             }
+
         },
+
         {
             threshold: 0.1
         }
+
     );
 
     $$('.reveal').forEach(el => {
+
         observer.observe(el);
+
     });
 
     const navObserver = new IntersectionObserver(
+
         entries => {
 
             entries.forEach(e => {
@@ -1092,16 +1297,25 @@ if ('IntersectionObserver' in window) {
                             'active',
                             a.hash === '#' + e.target.id
                         );
+
                     });
+
                 }
+
             });
+
         },
+
         {
             rootMargin: '-25% 0px -55% 0px'
         }
+
     );
 
     $$('main section:not([hidden])').forEach(s => {
+
         navObserver.observe(s);
+
     });
+
 }

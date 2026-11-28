@@ -1,16 +1,79 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#fff2d6"><meta name="description" content="Descubre nuestros helados de fruta, conoce a sus mascotas protagonistas y arma tu pedido por WhatsApp."><title>Frutileta — Un antojo con mucha personalidad</title><link rel="stylesheet" href="styles.css"><script defer src="catalogo.js"></script><script defer src="app.js"></script>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#fff2d6"><meta name="description" content="Descubre nuestros helados de fruta, conoce a sus mascotas protagonistas y arma tu pedido por WhatsApp."><title>Frutileta — Un antojo con mucha personalidad</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="ruleta.css"><script defer src="catalogo.js"></script><script defer src="app.js"></script><script defer src="ruleta.js"></script>
 </head>
 <body>
 <a class="skip" href="#menu">Ir al menú</a>
-<header class="header" id="header"><div class="nav-shell"><a class="brand" href="#inicio" aria-label="Inicio"><span class="brand-mark">✿</span><span>Frutileta <small>Helados de fruta<span> ♥</span></small></span></a><nav class="nav" id="nav" aria-label="Navegación principal"><a href="#inicio" class="active">Inicio</a><a href="#menu">Menú</a><a href="#protagonistas">Protagonistas</a><a href="#promociones" id="promo-link">Novedades</a><a href="#contacto">Contacto</a></nav><div class="nav-actions"><button class="cart-trigger" data-open-cart aria-label="Abrir pedido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3h2l2.2 12h12.4l2-8H6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span data-cart-count>0</span></button><button id="nav-toggle" class="nav-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="nav">☰</button></div></div></header>
+<header class="header" id="header"><div class="nav-shell"><a class="brand" href="#inicio" aria-label="Inicio"><span class="brand-mark">✿</span><span>Frutileta <small>Helados de fruta<span> ♥</span></small></span></a><nav class="nav" id="nav" aria-label="Navegación principal"><a href="#inicio" class="active">Inicio</a><a href="#menu">Menú</a><a href="#protagonistas">Protagonistas</a><a href="#promociones" id="promo-link">Novedades</a><a href="#ruleta" id="wheel-link">Ruleta</a><a href="#contacto">Contacto</a></nav><div class="nav-actions"><button class="cart-trigger" data-open-cart aria-label="Abrir pedido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3h2l2.2 12h12.4l2-8H6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span data-cart-count>0</span></button><button id="nav-toggle" class="nav-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="nav">☰</button></div></div></header>
 <main>
 <section id="inicio" class="hero" aria-label="Sabores destacados"><div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div><div class="hero-inner wrap" id="hero-content"></div><div class="hero-controls wrap"><div class="slide-counter" id="slide-counter"></div><div class="dots" id="dots" aria-label="Elegir sabor"></div><div class="arrows"><button id="prev" aria-label="Sabor anterior">←</button><button id="next" aria-label="Siguiente sabor">→</button></div></div><div class="hero-bottom"> <svg viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50C220 -15 390 95 670 52S1100 0 1440 44V90H0Z" fill="#fff6e5"/></svg></div></section>
 <section id="menu" class="menu section"><div class="wrap"><div class="section-head reveal"><span class="kicker">01 / ELIGE TU ANTOJO</span><h2>Sabores que <em>enamoran.</em></h2><p>Frutales, refrescantes y con personalidad. ¿Cuál vas a probar hoy?</p></div><div class="product-grid" id="product-grid"></div></div></section>
 <section id="protagonistas" class="pets section"><div class="wrap"><div class="section-head reveal"><span class="kicker">02 / NUESTRA FAMILIA</span><h2>Pequeñas estrellas,<br><em>grandes sabores.</em></h2><p>Conoce a las mascotas que inspiran cada uno de nuestros productos.</p></div><div class="pet-grid" id="pet-grid"></div></div></section>
 <section id="promociones" class="promos section"><div class="wrap"><div class="section-head reveal"><span class="kicker">03 / ALGO NUEVO</span><h2>Más sabor, <em>más diversión.</em></h2><p>Descubre lo que estamos preparando para ti.</p></div><div class="promo-grid" id="promo-grid"></div></div></section>
+<section id="ruleta" class="fr-wheel-section" aria-labelledby="fr-wheel-title">
+  <div class="wrap">
+    <header class="fr-wheel-head">
+      <span class="fr-wheel-kicker">✦ Un antojo con suerte</span>
+      <h2 id="fr-wheel-title">¡Gira y gana <em>con Frutileta!</em></h2>
+      <p>Descuentos, premios y sorpresas deliciosas. ¿Qué te tocará hoy?</p>
+    </header>
+    <div class="fr-wheel-stage">
+      <span class="fr-wheel-deco a" aria-hidden="true">♡</span><span class="fr-wheel-deco b" aria-hidden="true">✦</span><span class="fr-wheel-deco c" aria-hidden="true">✧</span>
+      <img class="fr-wheel-pet mari" src="assets/mari-pet.webp" alt="" loading="lazy">
+      <img class="fr-wheel-pet horus" src="assets/horus-pet.webp" alt="" loading="lazy">
+      <div class="fr-wheel-disc-shell">
+        <svg class="fr-wheel-svg" viewBox="0 0 500 500" role="img" aria-label="Ruleta de premios de Frutileta">
+          <defs>
+            <linearGradient id="fr-wheel-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffef94"/><stop offset=".25" stop-color="#f8bc13"/><stop offset=".48" stop-color="#ae5800"/><stop offset=".7" stop-color="#ffe67a"/><stop offset="1" stop-color="#d68c04"/></linearGradient>
+            <radialGradient id="fr-wheel-hub"><stop stop-color="#fff1a3"/><stop offset=".7" stop-color="#ffc42b"/><stop offset="1" stop-color="#e79205"/></radialGradient>
+            <linearGradient id="fr-wheel-gloss" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#fff" stop-opacity=".22"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#4b2000" stop-opacity=".09"/></linearGradient>
+            <filter id="fr-wheel-glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2.5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <circle cx="250" cy="250" r="247" fill="#ac6205"/><circle cx="250" cy="250" r="243" fill="url(#fr-wheel-gold)" stroke="#fff3a6" stroke-width="3"/>
+          <circle cx="250" cy="250" r="217" fill="#fff3a2" stroke="#b16e03" stroke-width="3"/>
+          <g class="fr-wheel-rotor"></g><g class="fr-wheel-lamps"></g>
+          <circle cx="250" cy="250" r="57" fill="#a85500" opacity=".4"/><circle cx="250" cy="246" r="55" fill="url(#fr-wheel-gold)" stroke="#fff7c1" stroke-width="2"/><circle cx="250" cy="246" r="45" fill="url(#fr-wheel-hub)" stroke="#ac6205" stroke-width="2"/>
+          <g transform="translate(250 245)"><path d="M-17 7 L0 34 L17 7Z" fill="#da8a21" stroke="#fff4d2" stroke-width="2"/><path d="M-17 6 C-32 1 -25 -13 -13 -15 C-18 -27 1 -29 3 -37 C5 -27 23 -29 19 -16 C35 -6 28 7 17 8Z" fill="#ed0750" stroke="white" stroke-width="3" stroke-linejoin="round"/><path d="M-15 -14 Q1 -5 19 -16 M-20 0 Q1 9 24 0" fill="none" stroke="#ff97b6" stroke-width="2"/></g>
+        </svg>
+        <div class="fr-wheel-pointer" aria-hidden="true"><svg viewBox="0 0 90 100"><path d="M12 8 Q45 -1 78 8 Q88 11 82 24 L53 89 Q45 100 37 89 L8 24 Q2 11 12 8Z" fill="#f0064c" stroke="#fff4c6" stroke-width="6"/><path d="M26 24 H64 L45 68Z" fill="#fff"/></svg></div>
+      </div>
+      <img class="fr-wheel-grip mari" src="assets/mari-wheel-paw.webp" alt="" aria-hidden="true">
+      <img class="fr-wheel-grip horus" src="assets/horus-wheel-paw.webp" alt="" aria-hidden="true">
+      <img class="fr-wheel-cup mango" src="assets/mari-cup.webp" alt="" loading="lazy">
+      <img class="fr-wheel-cup green" src="assets/horus-cup.webp" alt="" loading="lazy">
+      <img class="fr-wheel-cup red" src="assets/coqui-cup.webp" alt="" loading="lazy">
+      <div class="fr-result-overlay" hidden>
+        <div class="fr-result-board" role="dialog" aria-labelledby="fr-result-title" aria-describedby="fr-result-detail">
+          <div class="fr-board-lights" aria-hidden="true"></div>
+          <div class="fr-board-inner">
+            <span class="fr-board-kicker">✦ FRUTILETA ✦</span>
+            <span class="fr-board-stars" aria-hidden="true">✦ ★ ✦</span>
+            <strong id="fr-result-title" tabindex="-1"></strong>
+            <p id="fr-result-detail"></p>
+            <button type="button" class="fr-result-close">Continuar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="fr-wheel-controls">
+      <form class="fr-code-form" autocomplete="off" novalidate>
+        <label for="fr-wheel-code">Ingresa tu código de participación</label>
+        <div class="fr-code-input-row">
+          <input id="fr-wheel-code" name="wheelCode" type="text" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="00000" aria-describedby="fr-code-help fr-code-status" required>
+        </div>
+        <p id="fr-code-help">Cada código permite un solo giro en este navegador.</p>
+        <p id="fr-code-status" role="status" aria-live="polite"></p>
+      <button type="submit" class="fr-spin-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.5 6.3M20 4v7h-7"/></svg><span>Girar</span></button>
+      </form>
+      <p class="fr-spin-status" role="status" aria-live="polite"></p>
+      <p class="fr-wheel-disclaimer"></p>
+      <details class="fr-wheel-odds"><summary>Probabilidades de los resultados</summary><ul></ul></details>
+    </div>
+  </div>
+  <div class="fr-confetti" aria-hidden="true"></div>
+</section>
+
 <section id="contacto" class="contact section"><div class="wrap contact-inner"><div class="contact-image reveal"><img src="assets/familia.webp" alt="Mari, Horus y la mascota de las Coquiletas junto a los tres helados" loading="lazy"></div><div class="contact-copy reveal"><span class="kicker">04 / HABLEMOS</span><h2>¿Se te <em>antojó?</em></h2><p>Elige tus favoritos y envíanos tu pedido. ¡El siguiente gustito está a un mensaje de distancia!</p><button class="btn primary" id="contact-order">Armar mi pedido <span>↗</span></button><div id="business-details" class="business-details"></div></div></div></section>
 </main>
 <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="#inicio"><span class="brand-mark">✿</span><span>Frutileta <small>Helados de fruta ♥</small></span></a><p>Un poquito de fruta, sabor y mucha personalidad.</p><div class="footer-links"><a href="#menu">Ver sabores</a><a href="#inicio">Volver arriba ↑</a></div></div><div class="wrap copyright">© <span id="year"></span> <span id="brand-footer">Frutileta</span></div></footer>

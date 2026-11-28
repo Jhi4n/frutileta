@@ -21,3 +21,30 @@ Versión 4: nueva marca Frutileta en la navegación, pie, título y mensajes de 
 Versión 5: WhatsApp configurado para recibir los pedidos de Frutileta.
 
 Versión 6: precio de $0.75 para todos los sabores actuales y emojis individuales en el mensaje de WhatsApp (🥭🍃🍉), con saludo 🐾.
+
+
+## V7
+El mensaje automático de WhatsApp y el mensaje copiado incluyen nombres, cantidades e importes sin emojis automáticos. Los emojis visuales del sitio se mantienen.
+
+## Ruleta promocional
+
+Se añadió una sección entre Novedades y Contacto, con SVG animado, botón Girar, resultado y confeti. El disco gira de forma independiente.
+
+- `ruleta.css`: estilos del componente.
+- `ruleta.js`: dibujo de segmentos, selección ponderada, animación y resultado.
+- `catalogo.js`: `STORE.wheel` define las opciones, colores, pesos y mensajes. `enabled: false` oculta la sección. Los pesos son relativos y no cambian el tamaño visual de las porciones. Si todos los pesos son iguales, cada segmento tiene la misma probabilidad.
+- `index.html`: sección y enlace de navegación.
+
+La versión entregada usa `demo: true`. Los premios son ejemplos, no cupones válidos. Los giros son ilimitados y no se requiere compra. No se añade descuento automáticamente al carrito. Antes de lanzar una promoción real, define condiciones, probabilidades y límites de participación; si los premios tienen valor, valida la elegibilidad y los canjes en un backend. El cliente puede manipular los resultados locales.
+
+Los tres productos siguen a $1.00 y el número de WhatsApp permanece configurado.
+
+## V9
+Mascotas detrás del disco, patas independientes sobre el aro fijo. Ajustes de escritorio y móvil. Pesos: 0, 2, 1, 5, 1, 1, 2, 30 (total 42). Se muestran las probabilidades reales en un desplegable. Modo demostración conservado; no genera premios canjeables ni modifica el pedido.
+
+## V10 — Código de participación y cartel de resultado
+- En `catalogo.js`, `wheel.initialCode: 11111` configura el código inicial. Después de aceptar un código, se guarda el siguiente antes de girar (11112, 11113, etc.). El resultado «Volver a intentar» también consume el código.
+- El contador persiste al recargar mediante localStorage. Con Web Locks se coordinan pestañas del mismo origen en navegadores compatibles. No es seguridad real: el código es visible en JavaScript, es predecible y puede reiniciarse borrando almacenamiento o usando otro navegador. No hay contador compartido entre clientes. No usar para premios reales sin validación del servidor y códigos aleatorios de un solo uso.
+- Se mantiene `demo: true` y las probabilidades de V9. No aplica premios automáticamente al carrito.
+- El cartel aparece sobre la ruleta al finalizar el giro; Continuar lo cierra y habilita la entrada del siguiente código. Los códigos inválidos no consumen giros.
+- Ejecuta con Live Server (mismo origen para conservar los códigos). No se requiere instalar dependencias.
